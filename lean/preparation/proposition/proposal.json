@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,m\\in\\mathbb N$ and $p\\in\\mathbb R$ satisfy $2\\le m<n$ and $0<p<2/(m+2)$.",
+      "id": "admissible-parameters",
+      "lean_fragment": "  ∀ (n m : ℕ) (p : ℝ) (hm : 2 ≤ m), m < n → 0 < p → p < (2 : ℝ) / ((m : ℝ) + 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The referee samples an ordered pair $(x,y)\\in[n]\\times[n]$ with weights\n$$\n\\pi_p(x,y)=\n\\begin{cases}\np/n,&x=y,\\\\\n(1-p)/(n(n-1)),&x\\ne y.\n\\end{cases}\n$$",
+      "id": "ordered-referee-distribution",
+      "lean_fragment": "    let weight (xy : Fin n × Fin n) : ℝ :=\n      if xy.1 = xy.2 then p / (n : ℝ) else (1 - p) / ((n : ℝ) * ((n : ℝ) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Alice sees $x$, Bob sees $y$, and each returns a color in $[m]$. They may share randomness before they receive their inputs. Once they receive them, each uses only their own input and their prearranged strategy. A deterministic strategy is a pair of tables $\\sigma=(A,C)\\in\\mathcal T=([n]\\to[m])^2$. Its winning probability is\n$$\nW_p(\\sigma)=\\sum_{x,y\\in[n]}\\pi_p(x,y)\\,\\mathbf 1\\!\\left[(x=y)\\iff(A(x)=C(y))\\right].\n$$",
+      "id": "local-tables-and-win-condition",
+      "lean_fragment": "    let TablePair := (Fin n → Fin m) × (Fin n → Fin m)\n    let weight (xy : Fin n × Fin n) : ℝ :=\n      if xy.1 = xy.2 then p / (n : ℝ) else (1 - p) / ((n : ℝ) * ((n : ℝ) - 1))\n    let win (tables : TablePair) : ℝ :=\n      ∑ xy : Fin n × Fin n,\n        if (xy.1 = xy.2 ↔ tables.1 xy.1 = tables.2 xy.2) then weight xy else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set\n$$\nt=\\frac{p(n-1)}{1-p},\\qquad d=m-2,\\qquad s=\\min\\{n,d\\lceil t/2\\rceil\\}.\n$$",
+      "id": "score-parameters-and-block-size",
+      "lean_fragment": "    let t := p * ((n : ℝ) - 1) / (1 - p)\n    let d := m - 2\n    let s := min n (d * ⌈t / 2⌉₊)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k>0$ and $u\\ge 0$ integral, write $u=kq+r$ with $0\\le r<k$ and put $B_k(u)=kq^2+(2q+1)r$. Set $B_0(0)=0$. Use the two scores\n$$\nU=(1+t)n-B_m(n),\\qquad V=(1+t)s-B_d(s).\n$$",
+      "id": "balanced-square-and-branch-scores",
+      "lean_fragment": "    let squareSum (k u : ℕ) : ℕ := k * (u / k) ^ 2 + (2 * (u / k) + 1) * (u % k)\n    let syncScore := (1 + t) * (n : ℝ) - (squareSum m n : ℝ)\n    let blockScore := (1 + t) * (s : ℝ) - (squareSum d s : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $V\\le U$, both players answer input $z$ with $z\\bmod m$.",
+      "id": "synchronous-response-tables",
+      "lean_fragment": "    let cyclic (x : Fin n) : Fin m := ⟨x.val % m, Nat.mod_lt _ (by omega)⟩\n    let block (fallback : Fin m) (x : Fin n) : Fin m :=\n      if x.val < s then ⟨(x.val % d + 2) % m, Nat.mod_lt _ (by omega)⟩ else fallback\n    let winner : TablePair :=\n      if blockScore ≤ syncScore then (cyclic, cyclic)\n      else (block ⟨0, by omega⟩, block ⟨1, by omega⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $V>U$, both players answer $z<s$ with $2+(z\\bmod d)$. On inputs $z\\ge s$, Alice answers $0$ and Bob answers $1$. For $m=2$, the shared block is empty. On the shared block when it is nonempty, the specified color lies in $[m]$.",
+      "id": "shared-block-response-tables",
+      "lean_fragment": "    let block (fallback : Fin m) (x : Fin n) : Fin m :=\n      if x.val < s then ⟨(x.val % d + 2) % m, Nat.mod_lt _ (by omega)⟩ else fallback\n    let winner : TablePair :=\n      if blockScore ≤ syncScore then (cyclic, cyclic)\n      else (block ⟨0, by omega⟩, block ⟨1, by omega⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any probability distribution $\\rho$ on $\\mathcal T$ sampled independently of the referee, the mixed strategy wins with probability $\\sum_{\\sigma\\in\\mathcal T}\\rho(\\sigma)W_p(\\sigma)$.",
+      "id": "mixed-strategy-value",
+      "lean_fragment": "    ∀ w : Convexity.StdSimplex ℝ TablePair,\n      (∑ tables, w.weights tables * win tables) ≤ win winner",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\sigma_*$ be the pair of tables returned by this rule. Show that\n$$\n\\forall \\rho\\in\\Delta(\\mathcal T),\\qquad\n\\sum_{\\sigma\\in\\mathcal T}\\rho(\\sigma)W_p(\\sigma)\n\\le W_p(\\sigma_*).\n$$\nHere $\\Delta(\\mathcal T)$ denotes the set of all probability distributions on the finite set of table pairs.",
+      "id": "uniform-optimality",
+      "lean_fragment": "    let winner : TablePair :=\n      if blockScore ≤ syncScore then (cyclic, cyclic)\n      else (block ⟨0, by omega⟩, block ⟨1, by omega⟩)\n    ∀ w : Convexity.StdSimplex ℝ TablePair,\n      (∑ tables, w.weights tables * win tables) ≤ win winner",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ce7311266387909d8e5b07853d8e1292dd17e13",
+  "reading": {
+    "en": {
+      "contribution": "The construction compares a balanced synchronous coloring and a balanced shared block with two reserved colors. It gives both local response tables and asserts that the selected pair attains at least the success probability of every classical mixture.",
+      "credit": "Will Bolduc and Michael Jennings posed the construction question in the first version of Quantum Coloring Games on Complete Graphs. Trureturing contributors established the sharp bound and the two balanced constructions. This registration specifies cyclic tables and chooses the synchronous pair when the scores tie.",
+      "motivation": "Bolduc and Jennings asked for a general optimal classical strategy when the diagonal weight is positive and strictly below two divided by the sum of the color count and two. Their finite search covers three or more colors. A uniform explicit rule also covers two colors.",
+      "statement": "Give a uniform explicit optimal classical strategy for the game in the assumptions, for every admissible choice of the parameters. Prove the optimality of the following construction.\n\nSet\n$$\nt=\\frac{p(n-1)}{1-p},\\qquad d=m-2,\\qquad s=\\min\\{n,d\\lceil t/2\\rceil\\}.\n$$\nFor $k>0$ and $u\\ge 0$ integral, write $u=kq+r$ with $0\\le r<k$ and put $B_k(u)=kq^2+(2q+1)r$. Set $B_0(0)=0$. Use the two scores\n$$\nU=(1+t)n-B_m(n),\\qquad V=(1+t)s-B_d(s).\n$$\n\n- If $V\\le U$, both players answer input $z$ with $z\\bmod m$.\n- If $V>U$, both players answer $z<s$ with $2+(z\\bmod d)$. On inputs $z\\ge s$, Alice answers $0$ and Bob answers $1$. For $m=2$, the shared block is empty. On the shared block when it is nonempty, the specified color lies in $[m]$.\n\nLet $\\sigma_*$ be the pair of tables returned by this rule. Show that\n$$\n\\forall \\rho\\in\\Delta(\\mathcal T),\\qquad\n\\sum_{\\sigma\\in\\mathcal T}\\rho(\\sigma)W_p(\\sigma)\n\\le W_p(\\sigma_*).\n$$\nHere $\\Delta(\\mathcal T)$ denotes the set of all probability distributions on the finite set of table pairs.",
+      "title": "An explicit optimal classical strategy for complete graph coloring at low diagonal weight"
+    },
+    "zh": {
+      "contribution": "该构造比较平衡同步着色与保留两种颜色的平衡共同区块，给出两位玩家各自的应答表，并断言选中表对的获胜概率至少达到任意经典混合策略的获胜概率。",
+      "credit": "Will Bolduc 与 Michael Jennings 在《完全图上的量子着色博弈》首版预印本中提出构造问题。Trureturing 贡献者证明精确上界并给出两种平衡构造。本题指定按循环次序应答，并在分数相等时选用同步表对。",
+      "motivation": "Bolduc 与 Jennings 询问非平凡低对角区间内的通用经典最优策略。对角权重为正，且严格小于二除以颜色数与二之和。原文给出适用于至少三种颜色的有限搜索，统一的显式规则可覆盖两色情形。",
+      "statement": "对假设所述博弈的每组允许参数，给出统一而显式的经典最优策略。证明以下构造的最优性。\n\n设\n$$\nt=\\frac{p(n-1)}{1-p},\\qquad d=m-2,\\qquad s=\\min\\{n,d\\lceil t/2\\rceil\\}.\n$$\n对于正整数 $k$ 和非负整数 $u$，写 $u=kq+r$，其中 $0\\le r<k$，并令 $B_k(u)=kq^2+(2q+1)r$。另设 $B_0(0)=0$。比较两个分数\n$$\nU=(1+t)n-B_m(n),\\qquad V=(1+t)s-B_d(s).\n$$\n\n- 若 $V\\le U$，两位玩家对输入 $z$ 都回答 $z\\bmod m$。\n- 若 $V>U$，两位玩家对输入 $z<s$ 都回答 $2+(z\\bmod d)$。对输入 $z\\ge s$，Alice 回答 $0$，Bob 回答 $1$。当 $m=2$ 时，共同区块为空。共同区块非空时，指定的颜色属于 $[m]$。\n\n记该规则给出的应答表对为 $\\sigma_*$。证明\n$$\n\\forall \\rho\\in\\Delta(\\mathcal T),\\qquad\n\\sum_{\\sigma\\in\\mathcal T}\\rho(\\sigma)W_p(\\sigma)\n\\le W_p(\\sigma_*).\n$$\n其中 $\\Delta(\\mathcal T)$ 是有限应答表对集合上的全体概率分布。",
+      "title": "完全图着色博弈在低对角权重下的显式经典最优策略"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062911-7FD4-OptimalClassicalColoringStrategyAtLowDiagonalWeight",
+  "review_scope": {
+    "boundary_cases": "The weight bounds are strict. Two colors give an empty shared block and zero shared score. A tie chooses the synchronous pair. A shared block of full size has no outside inputs.",
+    "correspondence": {
+      "conclusion": "The specified pair of local response tables achieves at least the winning probability of every real probability distribution on such pairs.",
+      "correspondence": "The paper rescales winning probability by an increasing affine function. The later fixed proof identifies the two attainable balanced scores. Cyclic allocations implement those scores pointwise and the registration determines the choice at ties.",
+      "definitions": "Finite zero-based vertices and colors, ordered inputs, weighted winning probability, local response tables and arbitrary probability distributions on pairs of tables implement the classical model.",
+      "hypotheses": "The color count is at least two and smaller than the vertex count. The diagonal weight is positive and strictly below two divided by the sum of the color count and two.",
+      "reviewer": "site-review-3vswMBo_YUQbbH92tY7U7wcHD_Oe3eDcacF94cA5svM",
+      "scope": "This target addresses the uniform classical construction question. The closed-form value, synchronization threshold and quantum questions have separate source positions. The paper gives a finite candidate search for three or more colors.",
+      "source_statement": "The first paragraph of Open Problems asks for a general optimal strategy in its second sentence. The preceding sentence gives the low diagonal interval for the classical part of that question."
+    },
+    "dependencies": "The target uses Mathlib finite sets and sums, natural remainders and ceilings, and the real standard simplex. The known proof uses the fixed Trureturing classical value declaration and the specified cyclic representatives.",
+    "domains": "The counts are natural numbers and the diagonal weight is real. Both players receive one vertex and return one color. The referee input is ordered and the simplex allows all joint distributions on local table pairs.",
+    "nonvacuity": "Three vertices, two colors and a diagonal weight of one quarter satisfy the hypotheses. Constant responses and point masses provide deterministic and mixed strategies.",
+    "preparer": "site-publication-2ce7311266387909d8e5b07853d8e1292dd17e13",
+    "reviewer": "site-review-3vswMBo_YUQbbH92tY7U7wcHD_Oe3eDcacF94cA5svM",
+    "source_sha256": "c5d4cc45d0fb26cb4ef39751fbab8f619c11bb0022ce5b2c85ea24558cfa42a2",
+    "target_digest": "54aee5a048ee600708ae30a0222707f741f76758753e1814c3b16bffd1a702a6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Will Bolduc",
+      "Michael Jennings"
+    ],
+    "locator": "Section Five, subsection One, second sentence of the first paragraph, classical construction clause, on printed page twenty-eight. The classical finite search is in Section Three, subsection Four, on printed pages eleven and twelve.",
+    "path": "README.md",
+    "prior_credit": "Will Bolduc and Michael Jennings posed the construction question. The Trureturing contributors give the balanced synchronous and shared-block constructions in their fixed proof of the classical value. This registration uses cyclic order to specify the balanced tables explicitly and chooses the synchronous pair when the scores tie.",
+    "revision": "2ce7311266387909d8e5b07853d8e1292dd17e13",
+    "sha256": "c5d4cc45d0fb26cb4ef39751fbab8f619c11bb0022ce5b2c85ea24558cfa42a2"
+  },
+  "source_digest": "c5d4cc45d0fb26cb4ef39751fbab8f619c11bb0022ce5b2c85ea24558cfa42a2",
+  "sources": {
+    "README.md": {
+      "sha256": "c5d4cc45d0fb26cb4ef39751fbab8f619c11bb0022ce5b2c85ea24558cfa42a2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (p : ℝ) (hm : 2 ≤ m), m < n → 0 < p → p < (2 : ℝ) / ((m : ℝ) + 2) →\n    let TablePair := (Fin n → Fin m) × (Fin n → Fin m)\n    let weight (xy : Fin n × Fin n) : ℝ :=\n      if xy.1 = xy.2 then p / (n : ℝ) else (1 - p) / ((n : ℝ) * ((n : ℝ) - 1))\n    let win (tables : TablePair) : ℝ :=\n      ∑ xy : Fin n × Fin n,\n        if (xy.1 = xy.2 ↔ tables.1 xy.1 = tables.2 xy.2) then weight xy else 0\n    let t := p * ((n : ℝ) - 1) / (1 - p)\n    let d := m - 2\n    let s := min n (d * ⌈t / 2⌉₊)\n    let squareSum (k u : ℕ) : ℕ := k * (u / k) ^ 2 + (2 * (u / k) + 1) * (u % k)\n    let syncScore := (1 + t) * (n : ℝ) - (squareSum m n : ℝ)\n    let blockScore := (1 + t) * (s : ℝ) - (squareSum d s : ℝ)\n    let cyclic (x : Fin n) : Fin m := ⟨x.val % m, Nat.mod_lt _ (by omega)⟩\n    let block (fallback : Fin m) (x : Fin n) : Fin m :=\n      if x.val < s then ⟨(x.val % d + 2) % m, Nat.mod_lt _ (by omega)⟩ else fallback\n    let winner : TablePair :=\n      if blockScore ≤ syncScore then (cyclic, cyclic)\n      else (block ⟨0, by omega⟩, block ⟨1, by omega⟩)\n    ∀ w : Convexity.StdSimplex ℝ TablePair,\n      (∑ tables, w.weights tables * win tables) ≤ win winner\n",
+    "state": "preparing",
+    "target_digest": "54aee5a048ee600708ae30a0222707f741f76758753e1814c3b16bffd1a702a6"
+  },
+  "target_id": "proposition"
+}

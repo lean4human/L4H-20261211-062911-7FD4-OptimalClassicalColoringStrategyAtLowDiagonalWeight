@@ -24,6 +24,30 @@
           "value": "统一规则给出两张应答表，并在低对角权重范围内达到所有共享随机经典策略的最高获胜概率，覆盖两色情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The weight bounds are strict. Two colors give an empty shared block and zero shared score. A tie chooses the synchronous pair. A shared block of full size has no outside inputs.",
+        "correspondence": {
+          "conclusion": "The specified pair of local response tables achieves at least the winning probability of every real probability distribution on such pairs.",
+          "correspondence": "The paper rescales winning probability by an increasing affine function. The later fixed proof identifies the two attainable balanced scores. Cyclic allocations implement those scores pointwise and the registration determines the choice at ties.",
+          "definitions": "Finite zero-based vertices and colors, ordered inputs, weighted winning probability, local response tables and arbitrary probability distributions on pairs of tables implement the classical model.",
+          "hypotheses": "The color count is at least two and smaller than the vertex count. The diagonal weight is positive and strictly below two divided by the sum of the color count and two.",
+          "reviewer": "site-review-3vswMBo_YUQbbH92tY7U7wcHD_Oe3eDcacF94cA5svM",
+          "scope": "This target addresses the uniform classical construction question. The closed-form value, synchronization threshold and quantum questions have separate source positions. The paper gives a finite candidate search for three or more colors.",
+          "source_statement": "The first paragraph of Open Problems asks for a general optimal strategy in its second sentence. The preceding sentence gives the low diagonal interval for the classical part of that question."
+        },
+        "dependencies": "The target uses Mathlib finite sets and sums, natural remainders and ceilings, and the real standard simplex. The known proof uses the fixed Trureturing classical value declaration and the specified cyclic representatives.",
+        "domains": "The counts are natural numbers and the diagonal weight is real. Both players receive one vertex and return one color. The referee input is ordered and the simplex allows all joint distributions on local table pairs.",
+        "evidence": {
+          "audit_sha256": "35850a3732b9398f8ed0602f822e3eec527542505a1a8a5be60fc476a0edef25",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d3b181726b3a730ac6ffb68828cd157e374a92ac98139c0a210987ad10660b9"
+        },
+        "nonvacuity": "Three vertices, two colors and a diagonal weight of one quarter satisfy the hypotheses. Constant responses and point masses provide deterministic and mixed strategies.",
+        "preparer": "site-publication-2ce7311266387909d8e5b07853d8e1292dd17e13",
+        "reviewer": "site-review-3vswMBo_YUQbbH92tY7U7wcHD_Oe3eDcacF94cA5svM",
+        "source_sha256": "c5d4cc45d0fb26cb4ef39751fbab8f619c11bb0022ce5b2c85ea24558cfa42a2",
+        "target_digest": "54aee5a048ee600708ae30a0222707f741f76758753e1814c3b16bffd1a702a6"
+      },
       "source": {
         "authors": [
           "Will Bolduc",
@@ -35,7 +59,7 @@
         "revision": "2ce7311266387909d8e5b07853d8e1292dd17e13",
         "sha256": "c5d4cc45d0fb26cb4ef39751fbab8f619c11bb0022ce5b2c85ea24558cfa42a2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "54aee5a048ee600708ae30a0222707f741f76758753e1814c3b16bffd1a702a6"
     }
   }
