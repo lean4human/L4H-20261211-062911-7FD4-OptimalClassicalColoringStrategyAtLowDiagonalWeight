@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two colors belong to the domain. The zero weight, equality at the upper cutoff and equal color and vertex counts are excluded.",
+      "clause": "admissible-parameters",
+      "conclusion": "The same construction and optimum claim apply to every triple satisfying those inequalities.",
+      "definitions": "The diagonal weight is the total probability of a pair of equal inputs.",
+      "dependencies": "The bounds imply at least three vertices and positive complementary weight.",
+      "hypotheses": "The Lean binder and implications preserve both count comparisons and both strict inequalities for the weight.",
+      "nonvacuity": "Three vertices, two colors and weight one quarter satisfy every comparison.",
+      "quantifiers": "The vertex and color counts range over the natural numbers and the diagonal weight ranges over the real numbers.",
+      "scope_and_credit": "The domain follows Section One, subsection Two and the classical clause of Section Five, subsection One in Bolduc and Jennings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exchanging distinct coordinates retains the weight and gives a separate input pair.",
+      "clause": "ordered-referee-distribution",
+      "conclusion": "The Lean conditional tests equality of the two input coordinates and assigns precisely the two prescribed weights.",
+      "definitions": "Diagonal pairs use the diagonal weight divided by the number of vertices. Unequal pairs share the complementary weight equally.",
+      "dependencies": "The two numbers of input pairs are the vertex count and the vertex count times its predecessor.",
+      "hypotheses": "At least three vertices and a weight strictly between zero and one give positive weights and nonzero denominators.",
+      "nonvacuity": "Diagonal and off-diagonal pairs both exist. Their weights sum to the diagonal mass and its complement, respectively.",
+      "quantifiers": "The weight is defined for every ordered pair in the product of the finite input sets.",
+      "scope_and_credit": "Section One, subsection Two defines this distribution and Section Two, subsection One uses it in computing value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both equal inputs with unequal outputs and unequal inputs with equal outputs contribute zero.",
+      "clause": "local-tables-and-win-condition",
+      "conclusion": "Winning pairs contribute their full weight and all other pairs contribute zero.",
+      "definitions": "A deterministic strategy is a pair of functions from zero-based vertex labels to zero-based color labels.",
+      "dependencies": "The conditional uses decidable equality on the finite vertex and color types.",
+      "hypotheses": "The referee weight contributes exactly if equality of the players’ inputs is equivalent to equality of their outputs.",
+      "nonvacuity": "Every admissible palette contains zero and one, so pairs of constant tables can supply equal or distinct outputs.",
+      "quantifiers": "Both players may choose any local table, and the value sums over every ordered input pair.",
+      "scope_and_credit": "The paper gives the win condition in Section One, subsection Two and the local deterministic functions in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural ceiling agrees with the ordinary ceiling at a positive half ratio. Two colors give zero spare colors and a block of size zero.",
+      "clause": "score-parameters-and-block-size",
+      "conclusion": "The three Lean bindings give the same ratio, spare-color count and capped ceiling as the manuscript.",
+      "definitions": "The ratio scales the diagonal weight by the vertex count minus one and divides by the complementary weight. The block size is capped at the vertex count.",
+      "dependencies": "The paper supplies the affine objective and the fixed Trureturing file gives the feasible shared size.",
+      "hypotheses": "The complementary weight is strictly positive and the color count is at least two.",
+      "nonvacuity": "Four vertices, three colors and weight one quarter give a shared block of size one.",
+      "quantifiers": "The ratio, spare-color count and block size are computed for every admissible triple, before competitors are quantified.",
+      "scope_and_credit": "The ratio comes from Section Two, subsection One. The capped ceiling is part of the later Trureturing construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square sum at zero colors is evaluated only at zero inputs, where both expressions give zero.",
+      "clause": "balanced-square-and-branch-scores",
+      "conclusion": "The two Lean scores use the full vertex count and the shared block size, respectively.",
+      "definitions": "The natural quotient is the floor-sized occupancy and the remainder counts classes with one extra occupant. Each score subtracts the resulting square sum from the scaled agreement benefit.",
+      "dependencies": "The balanced square minimum is Lemma Three point One point Four. The later proof uses it in both scores.",
+      "hypotheses": "The synchronous palette is positive. An empty shared palette forces the shared input count to be zero.",
+      "nonvacuity": "The quotient and remainder of an allocation among positive colors always determine feasible balanced color counts.",
+      "quantifiers": "The square sum is used for the synchronous allocation and the feasible shared allocation at every admissible triple.",
+      "scope_and_credit": "Bolduc and Jennings give the balanced count result. Trureturing compares the two attainable scores.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie selects the synchronous pair. The residue bound includes zero and the largest color label.",
+      "clause": "synchronous-response-tables",
+      "conclusion": "The selected pair uses two copies of the cyclic table when the shared score is at most the synchronous score.",
+      "definitions": "Each player gives the same remainder on division by the color count, as a finite zero-based color label.",
+      "dependencies": "The cyclic counts realize the quotient and remainder sizes of the balanced synchronous allocation.",
+      "hypotheses": "The color count is positive and the score test is weak in the synchronous direction.",
+      "nonvacuity": "Cyclic division yields an output for every vertex and every admissible palette.",
+      "quantifiers": "Whenever the shared score is at most the synchronous score, the synchronous rule covers each possible input of both players.",
+      "scope_and_credit": "The synchronous allocation follows the paper and the fixed proof. The cyclic order and tie choice specify this registered rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two colors leave no shared inputs, and a full block leaves no outside inputs.",
+      "clause": "shared-block-response-tables",
+      "conclusion": "The target matches the manuscript on shared inputs and uses the two specified fallbacks. The outer remainder preserves the shifted residue.",
+      "definitions": "Shared inputs use two plus the residue among spare colors. The two outside fallbacks are zero and one.",
+      "dependencies": "The fixed proof uses the same shared-block shape. The adapter checks the cyclic realization of its balanced counts.",
+      "hypotheses": "A nonempty block requires more than two colors and its shifted residue lies below the color count.",
+      "nonvacuity": "The fallbacks exist for every admissible palette. Each shared input has a residue when the block is nonempty.",
+      "quantifiers": "When the shared score is strictly greater, the second rule supplies both players with a color for every local input.",
+      "scope_and_credit": "The two reserved colors and common balanced block come from the fixed proof. The registration specifies the cyclic order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Point masses are included, and any table pair assigned zero weight contributes zero.",
+      "clause": "mixed-strategy-value",
+      "conclusion": "The Lean finite sum weights the winning probability of each table pair by its simplex coordinate.",
+      "definitions": "A real standard simplex gives nonnegative weights of sum one on the finite set of table pairs.",
+      "dependencies": "Linearity of probability over the finite space of table pairs yields the sum stated in both languages.",
+      "hypotheses": "The draw of the table pair uses no information about the referee’s actual pair of inputs.",
+      "nonvacuity": "Constant pairs give examples of point masses for every admissible number of colors.",
+      "quantifiers": "All distributions on pairs of the local tables are admissible, including correlated choices of the two tables.",
+      "scope_and_credit": "The paper models shared randomness by distributions on pure strategies in Section Two, subsection Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the optimality comparison is allowed and ties in scores return the synchronous pair.",
+      "clause": "uniform-optimality",
+      "conclusion": "Every mixture has winning probability at most that of the selected pure pair. A point mass on the selected pair attains the bound.",
+      "definitions": "The selected pure table pair is computed by the score comparison and evaluated with the same winning-probability function.",
+      "dependencies": "The fixed result bounds all mixtures by the probability for the larger score. The adapter obtains that score for the specified pair.",
+      "hypotheses": "The comparison includes the entire real simplex of table pairs within the strict low diagonal interval.",
+      "nonvacuity": "The chosen pair and its point mass exist for all admissible triples, so the upper bound is attained.",
+      "quantifiers": "For each admissible triple, every mixed competitor is compared with the same selected pair of tables.",
+      "scope_and_credit": "The classical construction occurs in the second sentence of the first paragraph of Open Problems. The first sentence asks separately for the closed-form value.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d3b181726b3a730ac6ffb68828cd157e374a92ac98139c0a210987ad10660b9",
+  "repository": "lean4human/L4H-20261211-062911-7FD4-OptimalClassicalColoringStrategyAtLowDiagonalWeight",
+  "reviewer_operation": "site-review-3vswMBo_YUQbbH92tY7U7wcHD_Oe3eDcacF94cA5svM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The classical part of the second sentence of Open Problems asks for a general optimum. The preceding sentence fixes the classical low diagonal interval. The clauses cover the parameters, ordered referee distribution, local tables, win condition, both scores and rules, mixed value and optimality. The fixed Trureturing proof supplies both attainable scores and the bound on every mixture. The adapter identifies the cyclic tables used by the frozen target.",
+  "source_digest": "c5d4cc45d0fb26cb4ef39751fbab8f619c11bb0022ce5b2c85ea24558cfa42a2",
+  "target_id": "proposition"
+}
