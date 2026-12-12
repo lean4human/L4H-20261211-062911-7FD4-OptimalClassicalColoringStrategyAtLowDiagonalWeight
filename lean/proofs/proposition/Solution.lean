@@ -194,18 +194,21 @@ private theorem cyclic_count (s : ℕ) {d : ℕ} (hd : 0 < d) (i : Fin d) :
     refine ⟨hquot, ?_⟩
     rw [hquot] at hdiv
     omega
+  have hinput (x : {x : Fin s // x.val % d = i.val}) :
+      i.val + d * (x.val.val / d) = x.val.val :=
+    (congrArg (fun r : ℕ => r + d * (x.val.val / d)) x.property.symm).trans
+      (Nat.mod_add_div x.val.val d)
   -- The inputs of color i are indexed by their quotients on division by d.
   let e : {x : Fin s // x.val % d = i.val} ≃ Fin (balanced d s i) :=
     { toFun := fun x =>
-        ⟨x.val.val / d, (hlt _).mp (by
-          rw [← x.property, Nat.mod_add_div]
-          exact x.val.isLt)⟩
+        ⟨x.val.val / d, (hlt _).mp (calc
+          i.val + d * (x.val.val / d) = x.val.val := hinput x
+          _ < s := x.val.isLt)⟩
       invFun := fun k => ⟨⟨i.val + d * k.val, (hlt _).mpr k.isLt⟩, (hparts k.val).2⟩
       left_inv := fun x => by
         apply Subtype.ext
         apply Fin.ext
-        change i.val + d * (x.val.val / d) = x.val.val
-        rw [← x.property, Nat.mod_add_div]
+        exact hinput x
       right_inv := fun k => Fin.ext (hparts k.val).1 }
   calc
     count (cyclicTable (s := s) hd) i = Fintype.card {x : Fin s // x.val % d = i.val} := by
@@ -248,7 +251,12 @@ private theorem block_score {n m s : ℕ} (hm : 2 ≤ m) (hs : s ≤ n)
     · exact cyclic_squares s hd
     · have hs0 := hfeasible.resolve_left hd
       have hd0 : m - 2 = 0 := by omega
-      simp [hd0, hs0, B]
+      calc
+        (∑ i, count f i ^ 2) = 0 := by
+          refine sum_eq_zero fun i _ => ?_
+          have hi := i.isLt
+          omega
+        _ = B (m - 2) s := by simp [hd0, hs0, B]
   let c₀ : Fin m := ⟨0, by omega⟩
   let c₁ : Fin m := ⟨1, by omega⟩
   let shift (i : Fin (m - 2)) : Fin m := ⟨i.val + 2, by have := i.isLt; omega⟩
